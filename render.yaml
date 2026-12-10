@@ -1,0 +1,23 @@
+# Render free plan in Singapore. The filesystem is ephemeral, so SQLite starts
+# empty on each boot and the app reseeds listings and demo accounts.
+# Fill the sync:false variables in the Render dashboard. Do not put secret values here.
+services:
+  - type: web
+    name: penang-realty-mcp-demo
+    runtime: node
+    region: singapore
+    plan: free
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: PUBLIC_BASE_URL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: DEMO_BUYER_PASSWORD
+        sync: false
+      - key: SESSION_SECRET
+        sync: false
